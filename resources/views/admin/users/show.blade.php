@@ -1,0 +1,131 @@
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex flex-col gap-1">
+            <h2 class="font-black text-xl text-slate-900 leading-tight">
+                Detalle de usuario
+            </h2>
+            <p class="text-sm text-slate-500">
+                Información completa del usuario seleccionado.
+            </p>
+        </div>
+    </x-slot>
+
+    <div class="min-h-screen bg-[#F3F7FC] py-8">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+
+            <section class="overflow-hidden rounded-[2rem] border border-[#C9D8EA] bg-white shadow-xl shadow-slate-900/5">
+                <div class="border-b border-[#D9E1EA] px-6 py-5 lg:px-8">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                        <div class="flex items-start gap-4">
+                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EAF3FF] text-[#005BAC]">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 7.5a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <p class="text-sm font-black uppercase tracking-[0.22em] text-[#005BAC]">
+                                    Nombre
+                                </p>
+
+                                <h1 class="mt-2 text-3xl font-black text-slate-950">
+                                    {{ $user->name }}
+                                </h1>
+                            </div>
+                        </div>
+
+                        <div>
+                            @if ($user->active)
+                                <span class="inline-flex rounded-full bg-green-50 px-4 py-2 text-xs font-black text-green-700 ring-1 ring-green-200">
+                                    Activo
+                                </span>
+                            @else
+                                <span class="inline-flex rounded-full bg-red-50 px-4 py-2 text-xs font-black text-red-700 ring-1 ring-red-200">
+                                    Inactivo
+                                </span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 lg:p-8">
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+                        <div class="rounded-3xl border border-[#D9E1EA] bg-[#F8FBFF] p-5">
+                            <p class="text-xs font-black uppercase tracking-wide text-slate-500">
+                                Correo electrónico
+                            </p>
+                            <p class="mt-2 break-words text-sm font-black text-slate-950">
+                                {{ $user->email }}
+                            </p>
+                        </div>
+
+                        <div class="rounded-3xl border border-[#D9E1EA] bg-[#F8FBFF] p-5">
+                            <p class="text-xs font-black uppercase tracking-wide text-slate-500">
+                                Rol
+                            </p>
+                            <p class="mt-2 text-sm font-black text-slate-950">
+                                {{ $user->role?->name ?? 'Sin rol asignado' }}
+                            </p>
+                        </div>
+
+                        <div class="rounded-3xl border border-[#D9E1EA] bg-[#F8FBFF] p-5">
+                            <p class="text-xs font-black uppercase tracking-wide text-slate-500">
+                                Estado
+                            </p>
+
+                            <div class="mt-2">
+                                @if ($user->active)
+                                    <span class="inline-flex rounded-full bg-green-50 px-3 py-1 text-xs font-black text-green-700 ring-1 ring-green-200">
+                                        Activo
+                                    </span>
+                                @else
+                                    <span class="inline-flex rounded-full bg-red-50 px-3 py-1 text-xs font-black text-red-700 ring-1 ring-red-200">
+                                        Inactivo
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+
+                        <div class="rounded-3xl border border-[#D9E1EA] bg-[#F8FBFF] p-5">
+                            <p class="text-xs font-black uppercase tracking-wide text-slate-500">
+                                Fecha de creación
+                            </p>
+                            <p class="mt-2 text-sm font-black text-slate-950">
+                                {{ $user->created_at?->format('d/m/Y H:i') }}
+                            </p>
+                        </div>
+
+                        <div class="rounded-3xl border border-[#D9E1EA] bg-[#F8FBFF] p-5 md:col-span-2">
+                            <p class="text-xs font-black uppercase tracking-wide text-slate-500">
+                                Última actualización
+                            </p>
+                            <p class="mt-2 text-sm font-black text-slate-950">
+                                {{ $user->updated_at?->format('d/m/Y H:i') }}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
+                        <a href="{{ route('admin.users.index') }}"
+                           class="inline-flex items-center justify-center rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-black uppercase tracking-wide text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">
+                            Volver
+                        </a>
+
+                        <a href="{{ route('admin.users.edit', $user) }}"
+                           class="inline-flex items-center justify-center gap-2 rounded-2xl bg-yellow-500 px-5 py-3 text-sm font-black uppercase tracking-wide text-white shadow-lg shadow-yellow-500/20 transition hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2">
+                            Editar
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="m13.586 3.586 2.828 2.828-8.486 8.486H5.1v-2.828l8.486-8.486Z" />
+                                <path d="M4 17a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</x-app-layout>
